@@ -1,0 +1,77 @@
+appId: com.example.smartsub
+productName: SmartSub
+copyright: Copyright © 2024 buxuku
+directories:
+  output: dist
+  buildResources: resources
+files:
+  - from: .
+    filter:
+      - package.json
+      - app
+publish:
+  - provider: github
+generateUpdatesFilesForAllChannels: true
+electronUpdaterCompatibility: '>=2.16'
+mac:
+  target:
+    - zip
+    - dmg
+  artifactName: '${productName}_Mac_${version}_${arch}.${ext}'
+  publish:
+    - provider: github
+      channel: latest
+  extraResources:
+    - from: ./extraResources/addons/
+      to: ./extraResources/addons/
+      filter:
+        - '**/*'
+    - from: ./extraResources/ggml-silero-v6.2.0.bin
+      to: ./extraResources/ggml-silero-v6.2.0.bin
+win:
+  target:
+    - nsis
+  extraResources:
+    - from: ./extraResources/addons/
+      to: ./extraResources/addons/
+      filter:
+        - '**/*'
+    - from: ./extraResources/ggml-silero-v6.2.0.bin
+      to: ./extraResources/ggml-silero-v6.2.0.bin
+  requestedExecutionLevel: asInvoker
+  artifactName: '${productName}_Windows_${version}_${arch}.${ext}'
+  publish:
+    - provider: github
+      channel: latest
+linux:
+  target:
+    - AppImage
+    # - tar.gz
+    - deb
+  category: AudioVideo
+  artifactName: '${productName}_Linux_${version}_${arch}.${ext}'
+  publish:
+    - provider: github
+      channel: latest
+  extraResources:
+    - from: ./extraResources/addons/
+      to: ./extraResources/addons/
+      filter:
+        - '**/*'
+    - from: ./extraResources/ggml-silero-v6.2.0.bin
+      to: ./extraResources/ggml-silero-v6.2.0.bin
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: true
+  differentialPackage: false
+asarUnpack:
+  - 'node_modules/ffmpeg-static/bin/${os}/${arch}/ffmpeg'
+  - 'node_modules/ffmpeg-static/index.js'
+  - 'node_modules/ffmpeg-static/package.json'
+  - 'node_modules/ffmpeg-static/ffmpeg'
+  - 'node_modules/ffmpeg-static/ffmpeg.exe'
+  - 'node_modules/ffmpeg-static/ffmpeg.macos'
+  - 'node_modules/ffmpeg-static/ffmpeg.linux'
+  - 'node_modules/ffmpeg-static/ffmpeg.win32'
